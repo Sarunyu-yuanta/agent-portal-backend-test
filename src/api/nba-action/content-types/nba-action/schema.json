@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "nba_actions",
+  "info": {
+    "singularName": "nba-action",
+    "pluralName": "nba-actions",
+    "displayName": "NbaAction"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "clientName": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string"
+    },
+    "priorityVariant": {
+      "type": "string"
+    },
+    "insight": {
+      "type": "string"
+    },
+    "aiDraft": {
+      "type": "text"
+    },
+    "actionLabel": {
+      "type": "string"
+    },
+    "revenueImpact": {
+      "type": "string"
+    }
+  }
+}

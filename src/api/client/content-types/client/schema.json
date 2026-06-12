@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "clients",
+  "info": {
+    "singularName": "client",
+    "pluralName": "clients",
+    "displayName": "Client"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string"
+    },
+    "aum": {
+      "type": "string"
+    },
+    "cashIdlePct": {
+      "type": "integer"
+    },
+    "plYtd": {
+      "type": "string"
+    },
+    "aiScore": {
+      "type": "integer"
+    },
+    "clientStatus": {
+      "type": "string"
+    },
+    "riskProfile": {
+      "type": "string"
+    },
+    "plPositive": {
+      "type": "boolean"
+    },
+    "lastContact": {
+      "type": "string"
+    }
+  }
+}

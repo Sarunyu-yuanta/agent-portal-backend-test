@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pipeline_deals",
+  "info": {
+    "singularName": "pipeline-deal",
+    "pluralName": "pipeline-deals",
+    "displayName": "PipelineDeal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "client": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "dealSize": {
+      "type": "string"
+    },
+    "probability": {
+      "type": "integer"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "daysInStage": {
+      "type": "integer"
+    },
+    "stalled": {
+      "type": "boolean"
+    }
+  }
+}
