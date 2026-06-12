@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2026-06-11T10:20:26.335Z"
+    "x-generation-date": "2026-06-12T08:11:21.436Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -3521,13 +3521,29 @@
         ],
         "properties": {
           "data": {
+            "required": [
+              "name",
+              "tier",
+              "aum",
+              "cashIdlePct",
+              "plYtd",
+              "plPositive",
+              "aiScore",
+              "healthStatus",
+              "lastContact",
+              "riskProfile"
+            ],
             "type": "object",
             "properties": {
               "name": {
                 "type": "string"
               },
               "tier": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "UHNW",
+                  "HNW"
+                ]
               },
               "aum": {
                 "type": "string"
@@ -3538,20 +3554,31 @@
               "plYtd": {
                 "type": "string"
               },
-              "aiScore": {
-                "type": "integer"
-              },
-              "clientStatus": {
-                "type": "string"
-              },
-              "riskProfile": {
-                "type": "string"
-              },
               "plPositive": {
                 "type": "boolean"
               },
+              "aiScore": {
+                "type": "integer"
+              },
+              "healthStatus": {
+                "type": "string",
+                "enum": [
+                  "success",
+                  "error",
+                  "hold",
+                  "processing"
+                ]
+              },
               "lastContact": {
                 "type": "string"
+              },
+              "riskProfile": {
+                "type": "string",
+                "enum": [
+                  "Aggressive",
+                  "Moderate",
+                  "Conservative"
+                ]
               },
               "locale": {
                 "type": "string"
@@ -3611,6 +3638,18 @@
       },
       "Client": {
         "type": "object",
+        "required": [
+          "name",
+          "tier",
+          "aum",
+          "cashIdlePct",
+          "plYtd",
+          "plPositive",
+          "aiScore",
+          "healthStatus",
+          "lastContact",
+          "riskProfile"
+        ],
         "properties": {
           "id": {
             "oneOf": [
@@ -3629,7 +3668,11 @@
             "type": "string"
           },
           "tier": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "UHNW",
+              "HNW"
+            ]
           },
           "aum": {
             "type": "string"
@@ -3640,20 +3683,31 @@
           "plYtd": {
             "type": "string"
           },
-          "aiScore": {
-            "type": "integer"
-          },
-          "clientStatus": {
-            "type": "string"
-          },
-          "riskProfile": {
-            "type": "string"
-          },
           "plPositive": {
             "type": "boolean"
           },
+          "aiScore": {
+            "type": "integer"
+          },
+          "healthStatus": {
+            "type": "string",
+            "enum": [
+              "success",
+              "error",
+              "hold",
+              "processing"
+            ]
+          },
           "lastContact": {
             "type": "string"
+          },
+          "riskProfile": {
+            "type": "string",
+            "enum": [
+              "Aggressive",
+              "Moderate",
+              "Conservative"
+            ]
           },
           "createdAt": {
             "type": "string",
@@ -4375,7 +4429,11 @@
                   "type": "string"
                 },
                 "tier": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "UHNW",
+                    "HNW"
+                  ]
                 },
                 "aum": {
                   "type": "string"
@@ -4386,20 +4444,31 @@
                 "plYtd": {
                   "type": "string"
                 },
-                "aiScore": {
-                  "type": "integer"
-                },
-                "clientStatus": {
-                  "type": "string"
-                },
-                "riskProfile": {
-                  "type": "string"
-                },
                 "plPositive": {
                   "type": "boolean"
                 },
+                "aiScore": {
+                  "type": "integer"
+                },
+                "healthStatus": {
+                  "type": "string",
+                  "enum": [
+                    "success",
+                    "error",
+                    "hold",
+                    "processing"
+                  ]
+                },
                 "lastContact": {
                   "type": "string"
+                },
+                "riskProfile": {
+                  "type": "string",
+                  "enum": [
+                    "Aggressive",
+                    "Moderate",
+                    "Conservative"
+                  ]
                 },
                 "createdAt": {
                   "type": "string",
@@ -4496,16 +4565,27 @@
         ],
         "properties": {
           "data": {
+            "required": [
+              "clientId",
+              "deal",
+              "stage"
+            ],
             "type": "object",
             "properties": {
-              "client": {
+              "clientId": {
                 "type": "string"
               },
               "deal": {
                 "type": "string"
               },
               "stage": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "Idea",
+                  "Pitch",
+                  "Client Review",
+                  "Executed"
+                ]
               },
               "locale": {
                 "type": "string"
@@ -4565,6 +4645,11 @@
       },
       "MiniKanban": {
         "type": "object",
+        "required": [
+          "clientId",
+          "deal",
+          "stage"
+        ],
         "properties": {
           "id": {
             "oneOf": [
@@ -4579,14 +4664,20 @@
           "documentId": {
             "type": "string"
           },
-          "client": {
+          "clientId": {
             "type": "string"
           },
           "deal": {
             "type": "string"
           },
           "stage": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "Idea",
+              "Pitch",
+              "Client Review",
+              "Executed"
+            ]
           },
           "createdAt": {
             "type": "string",
@@ -5304,14 +5395,20 @@
                 "documentId": {
                   "type": "string"
                 },
-                "client": {
+                "clientId": {
                   "type": "string"
                 },
                 "deal": {
                   "type": "string"
                 },
                 "stage": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "Idea",
+                    "Pitch",
+                    "Client Review",
+                    "Executed"
+                  ]
                 },
                 "createdAt": {
                   "type": "string",
@@ -5408,19 +5505,43 @@
         ],
         "properties": {
           "data": {
+            "required": [
+              "clientId",
+              "tier",
+              "priority",
+              "priorityVariant",
+              "insight",
+              "aiDraft",
+              "action",
+              "revenueImpact"
+            ],
             "type": "object",
             "properties": {
-              "clientName": {
+              "clientId": {
                 "type": "string"
               },
               "tier": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "UHNW",
+                  "HNW"
+                ]
               },
               "priority": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ]
               },
               "priorityVariant": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "red",
+                  "yellow",
+                  "blue"
+                ]
               },
               "insight": {
                 "type": "string"
@@ -5428,7 +5549,7 @@
               "aiDraft": {
                 "type": "string"
               },
-              "actionLabel": {
+              "action": {
                 "type": "string"
               },
               "revenueImpact": {
@@ -5492,6 +5613,16 @@
       },
       "NbaAction": {
         "type": "object",
+        "required": [
+          "clientId",
+          "tier",
+          "priority",
+          "priorityVariant",
+          "insight",
+          "aiDraft",
+          "action",
+          "revenueImpact"
+        ],
         "properties": {
           "id": {
             "oneOf": [
@@ -5506,17 +5637,31 @@
           "documentId": {
             "type": "string"
           },
-          "clientName": {
+          "clientId": {
             "type": "string"
           },
           "tier": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "UHNW",
+              "HNW"
+            ]
           },
           "priority": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
           },
           "priorityVariant": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "red",
+              "yellow",
+              "blue"
+            ]
           },
           "insight": {
             "type": "string"
@@ -5524,7 +5669,7 @@
           "aiDraft": {
             "type": "string"
           },
-          "actionLabel": {
+          "action": {
             "type": "string"
           },
           "revenueImpact": {
@@ -6246,17 +6391,31 @@
                 "documentId": {
                   "type": "string"
                 },
-                "clientName": {
+                "clientId": {
                   "type": "string"
                 },
                 "tier": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "UHNW",
+                    "HNW"
+                  ]
                 },
                 "priority": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "HIGH",
+                    "MEDIUM",
+                    "LOW"
+                  ]
                 },
                 "priorityVariant": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "red",
+                    "yellow",
+                    "blue"
+                  ]
                 },
                 "insight": {
                   "type": "string"
@@ -6264,7 +6423,7 @@
                 "aiDraft": {
                   "type": "string"
                 },
-                "actionLabel": {
+                "action": {
                   "type": "string"
                 },
                 "revenueImpact": {
@@ -6365,9 +6524,18 @@
         ],
         "properties": {
           "data": {
+            "required": [
+              "clientId",
+              "product",
+              "dealSize",
+              "probability",
+              "stage",
+              "daysInStage",
+              "stalled"
+            ],
             "type": "object",
             "properties": {
-              "client": {
+              "clientId": {
                 "type": "string"
               },
               "product": {
@@ -6380,7 +6548,15 @@
                 "type": "integer"
               },
               "stage": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "Qualified",
+                  "Proposed",
+                  "Under Review",
+                  "Negotiation",
+                  "Closed Won",
+                  "Closed Lost"
+                ]
               },
               "daysInStage": {
                 "type": "integer"
@@ -6446,6 +6622,15 @@
       },
       "PipelineDeal": {
         "type": "object",
+        "required": [
+          "clientId",
+          "product",
+          "dealSize",
+          "probability",
+          "stage",
+          "daysInStage",
+          "stalled"
+        ],
         "properties": {
           "id": {
             "oneOf": [
@@ -6460,7 +6645,7 @@
           "documentId": {
             "type": "string"
           },
-          "client": {
+          "clientId": {
             "type": "string"
           },
           "product": {
@@ -6473,7 +6658,15 @@
             "type": "integer"
           },
           "stage": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "Qualified",
+              "Proposed",
+              "Under Review",
+              "Negotiation",
+              "Closed Won",
+              "Closed Lost"
+            ]
           },
           "daysInStage": {
             "type": "integer"
@@ -7197,7 +7390,7 @@
                 "documentId": {
                   "type": "string"
                 },
-                "client": {
+                "clientId": {
                   "type": "string"
                 },
                 "product": {
@@ -7210,7 +7403,15 @@
                   "type": "integer"
                 },
                 "stage": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "Qualified",
+                    "Proposed",
+                    "Under Review",
+                    "Negotiation",
+                    "Closed Won",
+                    "Closed Lost"
+                  ]
                 },
                 "daysInStage": {
                   "type": "integer"

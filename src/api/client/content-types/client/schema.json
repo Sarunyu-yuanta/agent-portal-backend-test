@@ -6,40 +6,18 @@
     "pluralName": "clients",
     "displayName": "Client"
   },
-  "options": {
-    "draftAndPublish": true
-  },
+  "options": { "draftAndPublish": true },
   "pluginOptions": {},
   "attributes": {
-    "name": {
-      "type": "string"
-    },
-    "tier": {
-      "type": "string"
-    },
-    "aum": {
-      "type": "string"
-    },
-    "cashIdlePct": {
-      "type": "integer"
-    },
-    "plYtd": {
-      "type": "string"
-    },
-    "aiScore": {
-      "type": "integer"
-    },
-    "clientStatus": {
-      "type": "string"
-    },
-    "riskProfile": {
-      "type": "string"
-    },
-    "plPositive": {
-      "type": "boolean"
-    },
-    "lastContact": {
-      "type": "string"
-    }
+    "name":        { "type": "string",      "required": true },
+    "tier":        { "type": "enumeration", "enum": ["UHNW", "HNW"], "required": true },
+    "aum":         { "type": "string",      "required": true },
+    "cashIdlePct": { "type": "integer",     "required": true },
+    "plYtd":       { "type": "string",      "required": true },
+    "plPositive":  { "type": "boolean",     "required": true },
+    "aiScore":     { "type": "integer",     "required": true },
+    "healthStatus": { "type": "enumeration", "enum": ["success", "error", "hold", "processing"], "required": true },
+    "lastContact": { "type": "string",      "required": true },
+    "riskProfile": { "type": "enumeration", "enum": ["Aggressive", "Moderate", "Conservative"], "required": true }
   }
 }

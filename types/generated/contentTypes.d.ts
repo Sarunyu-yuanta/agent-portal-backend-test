@@ -451,26 +451,33 @@ export interface ApiClientClient extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    aiScore: Schema.Attribute.Integer;
-    aum: Schema.Attribute.String;
-    cashIdlePct: Schema.Attribute.Integer;
-    clientStatus: Schema.Attribute.String;
+    aiScore: Schema.Attribute.Integer & Schema.Attribute.Required;
+    aum: Schema.Attribute.String & Schema.Attribute.Required;
+    cashIdlePct: Schema.Attribute.Integer & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    lastContact: Schema.Attribute.String;
+    healthStatus: Schema.Attribute.Enumeration<
+      ['success', 'error', 'hold', 'processing']
+    > &
+      Schema.Attribute.Required;
+    lastContact: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::client.client'
     > &
       Schema.Attribute.Private;
-    name: Schema.Attribute.String;
-    plPositive: Schema.Attribute.Boolean;
-    plYtd: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    plPositive: Schema.Attribute.Boolean & Schema.Attribute.Required;
+    plYtd: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    riskProfile: Schema.Attribute.String;
-    tier: Schema.Attribute.String;
+    riskProfile: Schema.Attribute.Enumeration<
+      ['Aggressive', 'Moderate', 'Conservative']
+    > &
+      Schema.Attribute.Required;
+    tier: Schema.Attribute.Enumeration<['UHNW', 'HNW']> &
+      Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -488,11 +495,11 @@ export interface ApiMiniKanbanMiniKanban extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    client: Schema.Attribute.String;
+    clientId: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    deal: Schema.Attribute.String;
+    deal: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -500,7 +507,10 @@ export interface ApiMiniKanbanMiniKanban extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    stage: Schema.Attribute.String;
+    stage: Schema.Attribute.Enumeration<
+      ['Idea', 'Pitch', 'Client Review', 'Executed']
+    > &
+      Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -510,7 +520,7 @@ export interface ApiMiniKanbanMiniKanban extends Struct.CollectionTypeSchema {
 export interface ApiNbaActionNbaAction extends Struct.CollectionTypeSchema {
   collectionName: 'nba_actions';
   info: {
-    displayName: 'NbaAction';
+    displayName: 'NBAAction';
     pluralName: 'nba-actions';
     singularName: 'nba-action';
   };
@@ -518,24 +528,27 @@ export interface ApiNbaActionNbaAction extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    actionLabel: Schema.Attribute.String;
-    aiDraft: Schema.Attribute.Text;
-    clientName: Schema.Attribute.String;
+    action: Schema.Attribute.String & Schema.Attribute.Required;
+    aiDraft: Schema.Attribute.Text & Schema.Attribute.Required;
+    clientId: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    insight: Schema.Attribute.String;
+    insight: Schema.Attribute.Text & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::nba-action.nba-action'
     > &
       Schema.Attribute.Private;
-    priority: Schema.Attribute.String;
-    priorityVariant: Schema.Attribute.String;
+    priority: Schema.Attribute.Enumeration<['HIGH', 'MEDIUM', 'LOW']> &
+      Schema.Attribute.Required;
+    priorityVariant: Schema.Attribute.Enumeration<['red', 'yellow', 'blue']> &
+      Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    revenueImpact: Schema.Attribute.String;
-    tier: Schema.Attribute.String;
+    revenueImpact: Schema.Attribute.String & Schema.Attribute.Required;
+    tier: Schema.Attribute.Enumeration<['UHNW', 'HNW']> &
+      Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -554,23 +567,33 @@ export interface ApiPipelineDealPipelineDeal
     draftAndPublish: true;
   };
   attributes: {
-    client: Schema.Attribute.String;
+    clientId: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    daysInStage: Schema.Attribute.Integer;
-    dealSize: Schema.Attribute.String;
+    daysInStage: Schema.Attribute.Integer & Schema.Attribute.Required;
+    dealSize: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::pipeline-deal.pipeline-deal'
     > &
       Schema.Attribute.Private;
-    probability: Schema.Attribute.Integer;
-    product: Schema.Attribute.String;
+    probability: Schema.Attribute.Integer & Schema.Attribute.Required;
+    product: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    stage: Schema.Attribute.String;
-    stalled: Schema.Attribute.Boolean;
+    stage: Schema.Attribute.Enumeration<
+      [
+        'Qualified',
+        'Proposed',
+        'Under Review',
+        'Negotiation',
+        'Closed Won',
+        'Closed Lost',
+      ]
+    > &
+      Schema.Attribute.Required;
+    stalled: Schema.Attribute.Boolean & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

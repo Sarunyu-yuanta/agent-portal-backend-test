@@ -4,36 +4,18 @@
   "info": {
     "singularName": "nba-action",
     "pluralName": "nba-actions",
-    "displayName": "NbaAction"
+    "displayName": "NBAAction"
   },
-  "options": {
-    "draftAndPublish": true
-  },
+  "options": { "draftAndPublish": true },
   "pluginOptions": {},
   "attributes": {
-    "clientName": {
-      "type": "string"
-    },
-    "tier": {
-      "type": "string"
-    },
-    "priority": {
-      "type": "string"
-    },
-    "priorityVariant": {
-      "type": "string"
-    },
-    "insight": {
-      "type": "string"
-    },
-    "aiDraft": {
-      "type": "text"
-    },
-    "actionLabel": {
-      "type": "string"
-    },
-    "revenueImpact": {
-      "type": "string"
-    }
+    "clientId":        { "type": "string",      "required": true },
+    "tier":            { "type": "enumeration", "enum": ["UHNW", "HNW"], "required": true },
+    "priority":        { "type": "enumeration", "enum": ["HIGH", "MEDIUM", "LOW"], "required": true },
+    "priorityVariant": { "type": "enumeration", "enum": ["red", "yellow", "blue"], "required": true },
+    "insight":         { "type": "text",        "required": true },
+    "aiDraft":         { "type": "text",        "required": true },
+    "action":          { "type": "string",      "required": true },
+    "revenueImpact":   { "type": "string",      "required": true }
   }
 }

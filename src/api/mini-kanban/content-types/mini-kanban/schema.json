@@ -6,19 +6,11 @@
     "pluralName": "mini-kanbans",
     "displayName": "MiniKanban"
   },
-  "options": {
-    "draftAndPublish": true
-  },
+  "options": { "draftAndPublish": true },
   "pluginOptions": {},
   "attributes": {
-    "client": {
-      "type": "string"
-    },
-    "deal": {
-      "type": "string"
-    },
-    "stage": {
-      "type": "string"
-    }
+    "clientId": { "type": "string", "required": true },
+    "deal":     { "type": "string", "required": true },
+    "stage":    { "type": "enumeration", "enum": ["Idea", "Pitch", "Client Review", "Executed"], "required": true }
   }
 }
